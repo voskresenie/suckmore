@@ -8,6 +8,8 @@ ABS_URL := https://gitlab.archlinux.org/archlinux/packaging/packages/$(PKG).git
 AUR_URL := https://aur.archlinux.org/$(PKG).git
 SOURCE_URL := $($(SOURCE_REPO)_URL)
 
+DIFF_LOG := ./log-$$(date --iso-8601=minutes).diff
+
 BUILD_DIR := ./build
 # SRC_DIR := ./src
 SRC_DIR := $(XDG_SRC_HOME)/$(PKG)
@@ -47,6 +49,7 @@ $(PKG_FILE): $(NEW_BUILD_DIR) $(TARGET_FILES)
 files: $(TARGET_FILES)
 $(TARGET_FILES): $(NEW_SRC_DIR)/%: %
 	@echo Comparing file... $^
+	-@diff -aur                $@  $^  >> $(DIFF_LOG)
 	@diff -aur --color=always  $@  $^  && touch $@ || cp $^  $@
 
 patch: $(BUILD_PATCH) $(SOURCE_PATCH)
