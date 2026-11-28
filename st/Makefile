@@ -8,7 +8,8 @@ ABS_URL := https://gitlab.archlinux.org/archlinux/packaging/packages/$(PKG).git
 AUR_URL := https://aur.archlinux.org/$(PKG).git
 SOURCE_URL := $($(SOURCE_REPO)_URL)
 
-DIFF_LOG := ./log-$$(date --iso-8601=minutes).diff
+LOG_DIR := ./log
+DIFF_LOG := $(LOG_DIR)/$$(date -Im).diff
 
 BUILD_DIR := ./build
 # SRC_DIR := ./src
@@ -27,7 +28,7 @@ BASE_BUILD_PATCH := $(PKG).base.PKGBUILD.voskarch.patch
 PATCH_ORIG := orig
 PATCH_NEW := new
 
-FILES = st.h st.c config.h x.c
+FILES = config.h x.c
 TARGET_FILES = $(foreach f,$(FILES),$(NEW_SRC_DIR)/$(f))
 
 CLEAN_TARGETS = clean clean-src clean-build clean-new clean-orig clean-new-src clean-orig-src clean-new-build clean-orig-build

@@ -8,7 +8,8 @@ ABS_URL := https://gitlab.archlinux.org/archlinux/packaging/packages/$(PKG).git
 AUR_URL := https://aur.archlinux.org/$(PKG).git
 SOURCE_URL := $($(SOURCE_REPO)_URL)
 
-DIFF_LOG := ./log-$$(date --iso-8601=minutes).diff
+LOG_DIR := ./log
+DIFF_LOG := $(LOG_DIR)/$$(date -Im).diff
 
 BUILD_DIR := ./build
 # SRC_DIR := ./src
