@@ -1,5 +1,7 @@
 # backup files
+bak/
 *.bak
+*.bak.*
 *.1
 *.2
 *.3
@@ -10,13 +12,23 @@
 *.8
 *.9
 
+# screenshots
+*.png
+
+# temporary / working files
+*.wip
+*.tmp
+
 # build files
 *.d
 *.o
 *.a
 *.out
 
+# build directories
 */build
+*/log
+*/log-*.diff
 */TODO
 */*.c
 */*.h
