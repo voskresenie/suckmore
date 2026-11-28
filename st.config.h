@@ -106,37 +106,69 @@ char *termname = "st-256color";
  */
 unsigned int tabspaces = 8;
 
-/* Terminal colors (16 first used in escape sequence) */
-static const char *colorname[] = {
-	/* 8 normal colors */
-	"#1c1e25",
-	"#644138",
-	"#52634b",
-	"#9e8540",
-	"#4a678d",
-	"#845e7d",
-	"#588088",
-	"#a3b0c0",
+#define THEME_LIGHT   1
+#define THEME_DARK    2
+static const char *colorschemes[][258] = {
+	/* 1: light */
+	[THEME_LIGHT] = {
+		/* 8 normal colors */
+		"#1c1e25",  /* black */
+		"#644138",  /* red */
+		"#52634b",  /* green */
+		"#9e8540",  /* yellow */
+		"#4a678d",  /* blue */
+		"#845e7d",  /* magenta */
+		"#588088",  /* cyan */
+		"#a3b0c0",  /* light grey */
 
-	/* 8 bright colors */
-	"#465060",
-	"#7e5246",
-	"#677c5e",
-	"#c6b051",
-	"#587ba9",
-	"#946e8d",
-	"#78b0c0",
-	"#ccd7e9",
+		/* 8 bright colors */
+		"#465060",  /* dark grey */
+		"#7e5246",  /* bright red */
+		"#677c5e",  /* bright green */
+		"#c6b051",  /* bright yellow */
+		"#587ba9",  /* bright blue */
+		"#946e8d",  /* bright magenta */
+		"#78b0c0",  /* bright cyan */
+		"#ccd7e9",  /* white */
 
-	[255] = 0,
+		[255] = 0,
 
-	"#c5c8c6", /* default foreground color */
-	"#14161b", /* default background color */
-	/* more colors can be added after 255 to use with DefaultXX */
-	// "#cccccc",
-	// "#555555",
+		"#14161b", /* dark foreground color */
+		"#c5c8c6", /* light background color */
+		/* more colors can be added after 255 to use with DefaultXX */
+	},
+	/* 2: dark */
+	[THEME_DARK] = {
+		/* 8 normal colors */
+		"#1c1e25",  /* black */
+		"#644138",  /* red */
+		"#52634b",  /* green */
+		"#9e8540",  /* yellow */
+		"#4a678d",  /* blue */
+		"#845e7d",  /* magenta */
+		"#588088",  /* cyan */
+		"#a3b0c0",  /* light grey */
+
+		/* 8 bright colors */
+		"#465060",  /* dark grey */
+		"#7e5246",  /* bright red */
+		"#677c5e",  /* bright green */
+		"#c6b051",  /* bright yellow */
+		"#587ba9",  /* bright blue */
+		"#946e8d",  /* bright magenta */
+		"#78b0c0",  /* bright cyan */
+		"#ccd7e9",  /* white */
+
+		[255] = 0,
+
+		"#c5c8c6", /* light foreground color */
+		"#14161b", /* dark background color */
+		/* more colors can be added after 255 to use with DefaultXX */
+	},
 };
 
+static int currenttheme = THEME_DARK;
+#define colorname colorschemes[currenttheme]
 
 /*
  * Default colors (colorname index)
@@ -212,6 +244,7 @@ static Shortcut shortcuts[] = {
 	{ TERMMOD,              XK_Prior,       zoom,           {.f = +0.5} },
 	{ TERMMOD,              XK_Next,        zoom,           {.f = -0.5} },
 	{ TERMMOD,              XK_Home,        zoomreset,      {.f =  0} },
+	{ TERMMOD,              XK_End,         toggletheme,    {.i =  0} },
 	{ TERMMOD,              XK_C,           clipcopy,       {.i =  0} },
 	{ TERMMOD,              XK_V,           clippaste,      {.i =  0} },
 	{ TERMMOD,              XK_Y,           selpaste,       {.i =  0} },

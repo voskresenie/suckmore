@@ -60,6 +60,8 @@ static void zoomabs(const Arg *);
 static void zoomreset(const Arg *);
 static void ttysend(const Arg *);
 
+static void toggletheme(const Arg *);
+
 /* config.h for applying patches and the configuration. */
 #include "config.h"
 
@@ -188,6 +190,9 @@ static void mousereport(XEvent *);
 static char *kmap(KeySym, uint);
 static int match(uint, uint);
 
+static void settheme(int);
+static void sigtheme(int);
+
 static void run(void);
 static void usage(void);
 
@@ -256,6 +261,8 @@ static char *opt_title = NULL;
 
 static uint buttons; /* bit field of pressed buttons */
 
+static volatile sig_atomic_t pendingtheme = 0; /* 0 = none, 1 = light, 2 = dark */
+
 void
 clipcopy(const Arg *dummy)
 {
@@ -322,6 +329,12 @@ zoomreset(const Arg *arg)
 		larg.f = defaultfontsize;
 		zoomabs(&larg);
 	}
+}
+
+void
+toggletheme(const Arg *arg)
+{
+	settheme(currenttheme % (LEN(colorschemes)-1) + 1); /* 0 is unset */
 }
 
 void
@@ -1926,6 +1939,27 @@ resize(XEvent *e)
 }
 
 void
+settheme(int theme)
+{
+	currenttheme = theme;
+	xloadcols();
+	redraw();
+}
+
+void
+sigtheme(int sig)
+{
+	switch (sig) {
+	case SIGUSR1:
+		pendingtheme = THEME_LIGHT;
+		break;
+	case SIGUSR2:
+		pendingtheme = THEME_DARK;
+		break;
+	}
+}
+
+void
 run(void)
 {
 	XEvent ev;
@@ -1955,6 +1989,12 @@ run(void)
 	cresize(w, h);
 
 	for (timeout = -1, drawing = 0, lastblink = (struct timespec){0};;) {
+		if (pendingtheme) {
+			int theme = pendingtheme;
+			pendingtheme = 0;
+			settheme(theme);
+		}
+
 		FD_ZERO(&rfd);
 		FD_SET(ttyfd, &rfd);
 		FD_SET(xfd, &rfd);
@@ -2088,6 +2128,14 @@ main(int argc, char *argv[])
 	case 'v':
 		die("%s " VERSION "\n", argv0);
 		break;
+	case 'L':
+		/* Set your initial theme to light */
+		currenttheme = THEME_LIGHT;
+		break;
+	case 'D':
+		/* Set your initial theme to dark */
+		currenttheme = THEME_DARK;
+		break;
 	default:
 		usage();
 	} ARGEND;
@@ -2107,6 +2155,14 @@ run:
 	xinit(cols, rows);
 	xsetenv();
 	selinit();
+
+	struct sigaction sa = {0};
+	sa.sa_handler = sigtheme;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGUSR1, &sa, NULL);
+	sigaction(SIGUSR2, &sa, NULL);
+
 	run();
 
 	return 0;
