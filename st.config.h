@@ -134,7 +134,7 @@ static const char *colorschemes[][258] = {
 		[255] = 0,
 
 		"#14161b", /* dark foreground color */
-		"#c5c8c6", /* light background color */
+		"#e2e5e3"
 		/* more colors can be added after 255 to use with DefaultXX */
 	},
 	/* 2: dark */
