@@ -5,9 +5,8 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font = "Inconsolata LGC:style=Bold:size=9.5:antialias=true:hinting=true";
-//static char *font = "Source Code Pro:style=Bold:size=9.5:antialias=true:hinting=true";
-//static char *font = "Inconsolata LGC:style=Bold:size=7.5:antialias=true:hinting=true";
+static char *font = "Inconsolata LGC:style=Bold:size=7.5:antialias=true:hinting=true";
+
 /* alacritty currently uses 10, 9 (x,y) */
 static int borderpx = 9; /* padding around terminal */
 // static int borderpx = 26; /* padding around terminal */
