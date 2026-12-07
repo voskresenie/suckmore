@@ -28,7 +28,7 @@ BASE_BUILD_PATCH := $(PKG).base.PKGBUILD.voskarch.patch
 PATCH_ORIG := orig
 PATCH_NEW := new
 
-FILES = config.h x.c
+FILES = config.h x.c st.h st.c
 TARGET_FILES = $(foreach f,$(FILES),$(NEW_SRC_DIR)/$(f))
 
 CLEAN_TARGETS = clean clean-src clean-build clean-new clean-orig clean-new-src clean-orig-src clean-new-build clean-orig-build
