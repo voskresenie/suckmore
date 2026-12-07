@@ -17,7 +17,15 @@ bak/
 
 # temporary / working files
 *.wip
+*.wip.*
+*.obs
+*.obs.*
 *.tmp
+*.tmp.*
+*.ignore
+*.ignore.*
+xprops.*
+*.xprops.*
 
 # build files
 *.d
@@ -26,6 +34,9 @@ bak/
 *.out
 
 # build directories
+pkg/
+src/
+build/
 */build
 */log
 */log-*.diff
