@@ -725,6 +725,11 @@ sigchld(int a)
 		die("child exited with status %d\n", WEXITSTATUS(stat));
 	else if (WIFSIGNALED(stat))
 		die("child terminated due to signal %d\n", WTERMSIG(stat));
+
+	const char *f;
+	if ((f = getenv("ST_THEME_FILE")) != NULL)
+		unlink(f);
+
 	_exit(0);
 }
 
@@ -943,6 +948,14 @@ ttyhangup(void)
 {
 	/* Send SIGHUP to shell */
 	kill(pid, SIGHUP);
+}
+
+void
+ttysignal(int sig)
+{
+	pid_t pgrp = tcgetpgrp(cmdfd);
+	if (pgrp > 0)
+		kill(-pgrp, sig);
 }
 
 int

@@ -190,6 +190,8 @@ static void mousereport(XEvent *);
 static char *kmap(KeySym, uint);
 static int match(uint, uint);
 
+static void writethemefile(void);
+static void cleanupthemefile(void);
 static void settheme(int);
 static void sigtheme(int);
 
@@ -262,6 +264,7 @@ static char *opt_title = NULL;
 static uint buttons; /* bit field of pressed buttons */
 
 static volatile sig_atomic_t pendingtheme = 0; /* 0 = none, 1 = light, 2 = dark */
+static char themefile[PATH_MAX];
 
 void
 clipcopy(const Arg *dummy)
@@ -1944,6 +1947,26 @@ settheme(int theme)
 	currenttheme = theme;
 	xloadcols();
 	redraw();
+
+	writethemefile();
+	ttysignal(SIGWINCH);
+}
+
+void
+writethemefile(void)
+{
+	FILE *fp = fopen(themefile, "w");
+	if (!fp)
+		return;
+	fputs(currenttheme == THEME_LIGHT ? "light\n" : "dark\n", fp);
+	fclose(fp);
+}
+
+void
+cleanupthemefile(void)
+{
+	if (themefile[0] != '\0')
+		unlink(themefile);
 }
 
 void
@@ -2162,6 +2185,11 @@ run:
 	sa.sa_flags = 0;
 	sigaction(SIGUSR1, &sa, NULL);
 	sigaction(SIGUSR2, &sa, NULL);
+
+	snprintf(themefile, sizeof(themefile), "/tmp/st-theme-%ld", (long)getpid());
+	setenv("ST_THEME_FILE", themefile, 1);
+	writethemefile();
+	atexit(cleanupthemefile);
 
 	run();
 
