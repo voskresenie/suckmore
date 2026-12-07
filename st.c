@@ -714,6 +714,7 @@ sigchld(int a)
 {
 	int stat;
 	pid_t p;
+	const char *f;
 
 	if ((p = waitpid(pid, &stat, WNOHANG)) < 0)
 		die("waiting for pid %hd failed: %s\n", pid, strerror(errno));
@@ -726,7 +727,6 @@ sigchld(int a)
 	else if (WIFSIGNALED(stat))
 		die("child terminated due to signal %d\n", WTERMSIG(stat));
 
-	const char *f;
 	if ((f = getenv("ST_THEME_FILE")) != NULL)
 		unlink(f);
 

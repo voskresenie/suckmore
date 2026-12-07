@@ -1955,9 +1955,11 @@ settheme(int theme)
 void
 writethemefile(void)
 {
-	FILE *fp = fopen(themefile, "w");
-	if (!fp)
+	FILE *fp;
+
+	if (!(fp = fopen(themefile, "w")))
 		return;
+
 	fputs(currenttheme == THEME_LIGHT ? "light\n" : "dark\n", fp);
 	fclose(fp);
 }
