@@ -57,7 +57,7 @@ int allowaltscreen = 1;
 
 /* allow certain non-interactive (insecure) window operations such as:
    setting the clipboard text */
-int allowwindowops = 0;
+int allowwindowops = 1;
 
 /*
  * draw latency range in ms - from new content/keypress/etc until drawing.
@@ -133,7 +133,7 @@ static const char *colorschemes[][258] = {
 		[255] = 0,
 
 		"#14161b", /* dark foreground color */
-		"#e2e5e3"
+		"#e2e5e3", /* light background color */
 		/* more colors can be added after 255 to use with DefaultXX */
 	},
 	/* 2: dark */
